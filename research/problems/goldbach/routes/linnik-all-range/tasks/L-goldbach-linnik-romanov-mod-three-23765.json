@@ -1,0 +1,20 @@
+{
+  "id": "L-goldbach-linnik-romanov-mod-three-23765",
+  "statement": "by\n  classical\n  exact\n    let W := fun m : ℕ => ∃ p a : ℕ, p.Prime ∧ m = p + 2^(a+1)\n    ∃ T : ℕ, ∀ N ≥ T, Even N → 3 ∣ N →\n      let U := (Finset.Ioo 0 N).filter (fun m => Odd m ∧ 3 ∣ m)\n      4753 * U.card < 20000 * (U.filter W).card",
+  "plain_statement": {
+    "zh": "对所有充分大的 6 的倍数 N，考察区间 0<m<N 内能被 3 整除的奇数。证明其中严格超过 23.765% 的数可写成素数 p 与一个二的正整数次幂之和。若 U 是这些奇数的集合，W 是所有可表示数的集合，目标为 4753|U|<20000|U∩W|。每个 m 只计一次，允许同一个数有多个表示。起算点须对所有这些 N 统一。",
+    "en": "For every sufficiently large multiple N of 6, let U consist of the odd multiples of 3 strictly between 0 and N. Let W consist of the integers representable as a prime plus a positive power of two. Prove 4753|U|<20000|U∩W|, so more than 23.765% of U is represented. Count each integer once regardless of how many representations it has."
+  },
+  "brief": {
+    "zh": "设 t(m) 为 m 的表示次数。先求 t 在 U 上的一阶矩，再按两个不同指数的奇偶性估计有序非对角项。同奇偶时，二幂差被 3 整除，应保留较小素数所在的指定模 3 余类。可对同一组筛权分别估计普通项和模 3 二次特征项。异奇偶时可用无余类限制的素数对上界。最后利用表示次数为整数，将矩估计化为不同整数的计数。表示中允许任意素数 p，二幂指数从 1 开始，两个端点均排除。这给出原题所用集合的定量下界，严格过半仍有待证明。",
+    "en": "Estimate the first moment of the representation count on U and split the ordered off-diagonal terms by exponent parity. For equal parities, keep the required class of the smaller prime modulo 3 and use the same sieve weight for the ordinary and twisted sums. For opposite parities use the unrestricted pair bound. Use integrality of the multiplicity to count distinct integers. Exponents start at 1. The strict majority required by the parent remains open."
+  },
+  "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/981556094496300c640eb487e5ca04d346ddf4a7/research/problems/goldbach/routes/linnik-all-range/tasks/L-goldbach-linnik-romanov-majority-mod-three.json",
+  "program": "exceptions",
+  "parallel": true,
+  "assumptions": [],
+  "depends_on": [],
+  "track": "linnik-all-range",
+  "role": "lemma",
+  "imports": []
+}

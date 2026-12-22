@@ -23767,6 +23767,29 @@
       "route_source": "linnik-all-range"
     },
     {
+      "id": "L-goldbach-linnik-chi-three-twf-153over256",
+      "statement": "by\n  classical\n  exact\n    let χ := fun n : ℕ => if n % 3 = 0 then (0 : ℝ) else if n % 3 = 1 then 1 else -1\n    let F := fun n : ℕ => χ n * ArithmeticFunction.vonMangoldt n\n    let supported := fun (D : ℝ) (f : ℕ → ℝ) =>\n      ∀ n : ℕ, |f n| ≤ 1 ∧ ((n = 0 ∨ D < (n : ℝ)) → f n = 0)\n    ∀ ε A : ℝ, 0 < ε → ε < 1 / 10 → 0 < A →\n      ∃ C : ℝ, 0 < C ∧ ∀ (x Q : ℝ) (a : ℤ) (w : ℕ → ℝ),\n        3 ≤ x → 1 ≤ Q → Q ≤ x ^ ((153 : ℝ) / 256 - ε) →\n        a ≠ 0 → 3 ∣ a.natAbs → (a.natAbs : ℝ) ≤ x ^ (1 + ε / 4) →\n        supported Q w →\n        (∀ R S T : ℝ, 1 ≤ R → 1 ≤ S → 1 ≤ T → R * S * T = Q →\n          ∃ α β γ : ℕ → ℝ, supported R α ∧ supported S β ∧ supported T γ ∧\n            ∀ q : ℕ, 1 ≤ q → w q = ∑ r ∈ q.divisors, ∑ s ∈ (q / r).divisors,\n              α r * β s * γ (q / (r * s))) →\n        |∑ q ∈ (Finset.Icc 1 ⌊Q⌋₊).filter (fun q : ℕ => q.Coprime a.natAbs),\n          w q * ((∑ n ∈ (Finset.Icc 1 ⌊x⌋₊).filter (fun n : ℕ => (q : ℤ) ∣ (n : ℤ) - a), F n) -\n            (1 / (q.totient : ℝ)) *\n              ∑ n ∈ (Finset.Icc 1 ⌊x⌋₊).filter (fun n : ℕ => n.Coprime q), F n)| ≤\n          C * x / (Real.log x) ^ A",
+      "plain_statement": {
+        "zh": "令 χ₃ 在模 3 的余类 0、1、2 上分别取 0、1、−1。对非零且能被 3 整除的整数位移 a，证明 χ₃Λ 在 n≡a (mod q) 上的加权分布估计。若 0<ε<1/10，筛层 Q≤x^(153/256−ε)，且 |a|≤x^(1+ε/4)，则对任意三重良分解权和任意 A>0，中心化误差的加权和绝对值至多为 C(ε,A)x/(log x)^A。",
+        "en": "Let χ₃ take the values 0, 1, −1 on the three classes 0, 1, 2 modulo 3. Bound the weighted sum of centered errors for χ₃Λ in n≡a (mod q) by C(ε,A)x/(log x)^A for every A>0 and 0<ε<1/10. This must hold uniformly for triply well-factorable weights at level Q≤x^(153/256−ε) and nonzero integer shifts a divisible by 3 with |a|≤x^(1+ε/4)."
+      },
+      "brief": {
+        "zh": "对每个 RST=Q 且 R,S,T≥1 的分解，实权 w 都要能写成三个有界函数的狄利克雷卷积。各函数绝对值至多为 1，分别支撑在不超过 R、S、T 的正整数上。外层只取与 a 互素的模数，每项减去 χ₃Λ 在该模数全部可逆余类上的平均值。先按模 3 的两个非零余类作差，在短因子的方差估计中，将与 3 互素的模数 b 提升至 3b，外层模数保持不变。绝对值放在整个模数和之外。此估计可用于研究同奇偶指数产生的二幂差。",
+        "en": "For every RST=Q with R,S,T≥1, write w as a Dirichlet convolution of three real factors bounded by one and supported on positive integers up to R,S,T respectively. Sum only over q coprime to a. Subtract the mean of χ₃Λ over all reduced classes for each q, then take the absolute value after summing over q. Try lifting the variance of the short factor from b to 3b for b coprime to 3. The shift condition arises for differences of powers of two with exponents of the same parity."
+      },
+      "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/4636a52506b76dafe76f39376b81cd8b0cc31041/lean/Conjectures/Goldbach/Lichtman2023MovingResidueTwf153over256.lean",
+      "program": "correlation",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "track": "linnik-all-range",
+      "role": "lemma",
+      "imports": [],
+      "file": "lean/Conjectures/Goldbach/LinnikChiThreeTwf153over256.lean",
+      "module": "Conjectures.Goldbach.LinnikChiThreeTwf153over256",
+      "route_source": "linnik-all-range"
+    },
+    {
       "id": "L-goldbach-linnik-double-power-two-thirds-support",
       "statement": "by\n  classical\n  exact\n    let V := fun m : ℕ => ∃ p a b : ℕ, p.Prime ∧ m = p + 2^(a+1) + 2^(b+1)\n    ∃ T : ℕ, ∀ N ≥ T, Even N →\n      let U := (Finset.Ioo 0 N).filter Odd\n      2 * U.card ≤ 3 * (U.filter V).card",
       "plain_statement": {
@@ -24022,6 +24045,31 @@
       "route_source": "linnik-all-range"
     },
     {
+      "id": "L-goldbach-linnik-romanov-from-projected-26617",
+      "statement": "by\n  classical\n  exact\n    let H := fun i j : ℕ => Nat.dist (2^i) (2^j)\n    let r := fun i j : ℕ => if 2^(max i j) % 3 = 1 then 2 else 1\n    let P := fun N h b : ℕ =>\n      ∑ n ∈ (Finset.Icc 1 (N-h)).filter (fun n => n % 3 = b),\n        ArithmeticFunction.vonMangoldt n * ArithmeticFunction.vonMangoldt (n+h)\n    (∃ X : ℕ, ∀ N ≥ X, Even N → 3 ∣ N →\n      let L := Nat.log 2 N\n      (∑ i ∈ Finset.Icc 1 L, ∑ j ∈ (Finset.Icc 1 L).erase i, P N (H i j) (r i j)) ≤\n        (26617 / 10000 : ℝ) * (N : ℝ) * (L : ℝ)^2) →\n    (let W := fun m : ℕ => ∃ p a : ℕ, p.Prime ∧ m = p + 2^(a+1)\n     ∃ T : ℕ, ∀ N ≥ T, Even N → 3 ∣ N →\n       let U := (Finset.Ioo 0 N).filter (fun m => Odd m ∧ 3 ∣ m)\n       U.card < 2 * (U.filter W).card)",
+      "plain_statement": {
+        "zh": "设 L=⌊log₂ N⌋。对每个有序指数对 1≤i,j≤L 且 i≠j，取 h=|2^i−2^j|，在 1≤n≤N−h 且 n≡−2^max(i,j) (mod 3) 上求 Λ(n)Λ(n+h) 之和。假定对所有充分大的 6 的倍数 N，各对的总和至多为 2.6617 NL²。证明对所有充分大的这类 N，区间 (0,N) 内奇的三倍数中严格超过一半能写成素数加一个二的正整数次幂。",
+        "en": "Set L=⌊log₂ N⌋. For each ordered pair 1≤i,j≤L with i≠j, put h=|2^i−2^j| and sum Λ(n)Λ(n+h) over 1≤n≤N−h with n≡−2^max(i,j) (mod 3). Assume the total is at most 2.6617 NL² for all sufficiently large multiples N of 6. Deduce that more than half the odd multiples of 3 in (0,N) can be written as a prime plus a positive power of two for all sufficiently large such N."
+      },
+      "brief": {
+        "zh": "只证明条件推论。总和上界仍待证明，且无须对单个位移作假设。较小素数与较大的二幂相加，故其模 3 余类由较大指数决定。只排除两指数相等的对，同奇偶和异奇偶两类都要计入，交换两个指数后再计一次。冯·曼戈尔特权重 Λ 包含高次素数幂。可先剔除较小素数不超过 N^0.9999 的项，再用对数权控制其余素数对。若覆盖不过半，结合表示次数 t 的一阶矩和整数不等式 (t−8)(t−9)≥0 给出非对角项的下界，并与假设比较。",
+        "en": "Prove the implication only. The total bound remains open. The smaller prime is paired with the larger power of two, which fixes its residue. Include both parities, both orders and all prime powers in Λ. Separate smaller primes up to N^0.9999 before removing the log weights. If coverage is at most one half, use the first moment and (t−8)(t−9)≥0 for integer multiplicities t to force a lower bound on the off-diagonal terms. Compare it with the assumed total."
+      },
+      "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/981556094496300c640eb487e5ca04d346ddf4a7/research/problems/goldbach/routes/linnik-all-range/tasks/L-goldbach-linnik-romanov-majority-mod-three.json",
+      "program": "exceptions",
+      "parallel": true,
+      "assumptions": [
+        "The ordered projected von Mangoldt correlation bound at 26617/10000 for every sufficiently large multiple of six, as stated in the antecedent."
+      ],
+      "depends_on": [],
+      "track": "linnik-all-range",
+      "role": "conditional",
+      "imports": [],
+      "file": "lean/Conjectures/Goldbach/LinnikRomanovFromProjected26617.lean",
+      "module": "Conjectures.Goldbach.LinnikRomanovFromProjected26617",
+      "route_source": "linnik-all-range"
+    },
+    {
       "id": "L-goldbach-linnik-romanov-majority-mod-three",
       "statement": "by\n  classical\n  exact\n    let W := fun m : ℕ => ∃ p a : ℕ, p.Prime ∧ m = p + 2^(a+1)\n    ∃ T : ℕ, ∀ N ≥ T, Even N → 3 ∣ N →\n      let U := (Finset.Ioo 0 N).filter (fun m => Odd m ∧ 3 ∣ m)\n      U.card < 2 * (U.filter W).card",
       "plain_statement": {
@@ -24041,6 +24089,29 @@
       "imports": [],
       "file": "lean/Conjectures/Goldbach/LinnikRomanovMajorityModThree.lean",
       "module": "Conjectures.Goldbach.LinnikRomanovMajorityModThree",
+      "route_source": "linnik-all-range"
+    },
+    {
+      "id": "L-goldbach-linnik-romanov-mod-three-23765",
+      "statement": "by\n  classical\n  exact\n    let W := fun m : ℕ => ∃ p a : ℕ, p.Prime ∧ m = p + 2^(a+1)\n    ∃ T : ℕ, ∀ N ≥ T, Even N → 3 ∣ N →\n      let U := (Finset.Ioo 0 N).filter (fun m => Odd m ∧ 3 ∣ m)\n      4753 * U.card < 20000 * (U.filter W).card",
+      "plain_statement": {
+        "zh": "对所有充分大的 6 的倍数 N，考察区间 0<m<N 内能被 3 整除的奇数。证明其中严格超过 23.765% 的数可写成素数 p 与一个二的正整数次幂之和。若 U 是这些奇数的集合，W 是所有可表示数的集合，目标为 4753|U|<20000|U∩W|。每个 m 只计一次，允许同一个数有多个表示。起算点须对所有这些 N 统一。",
+        "en": "For every sufficiently large multiple N of 6, let U consist of the odd multiples of 3 strictly between 0 and N. Let W consist of the integers representable as a prime plus a positive power of two. Prove 4753|U|<20000|U∩W|, so more than 23.765% of U is represented. Count each integer once regardless of how many representations it has."
+      },
+      "brief": {
+        "zh": "设 t(m) 为 m 的表示次数。先求 t 在 U 上的一阶矩，再按两个不同指数的奇偶性估计有序非对角项。同奇偶时，二幂差被 3 整除，应保留较小素数所在的指定模 3 余类。可对同一组筛权分别估计普通项和模 3 二次特征项。异奇偶时可用无余类限制的素数对上界。最后利用表示次数为整数，将矩估计化为不同整数的计数。表示中允许任意素数 p，二幂指数从 1 开始，两个端点均排除。这给出原题所用集合的定量下界，严格过半仍有待证明。",
+        "en": "Estimate the first moment of the representation count on U and split the ordered off-diagonal terms by exponent parity. For equal parities, keep the required class of the smaller prime modulo 3 and use the same sieve weight for the ordinary and twisted sums. For opposite parities use the unrestricted pair bound. Use integrality of the multiplicity to count distinct integers. Exponents start at 1. The strict majority required by the parent remains open."
+      },
+      "source": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/981556094496300c640eb487e5ca04d346ddf4a7/research/problems/goldbach/routes/linnik-all-range/tasks/L-goldbach-linnik-romanov-majority-mod-three.json",
+      "program": "exceptions",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "track": "linnik-all-range",
+      "role": "lemma",
+      "imports": [],
+      "file": "lean/Conjectures/Goldbach/LinnikRomanovModThree23765.lean",
+      "module": "Conjectures.Goldbach.LinnikRomanovModThree23765",
       "route_source": "linnik-all-range"
     },
     {
